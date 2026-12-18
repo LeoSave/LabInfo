@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <unordered_map>
+#include <utility>
 
 using namespace std;
 
@@ -73,11 +74,11 @@ bool leggiGrafoPesato(const char* nomeFile, bool orientato = false) { //char* è
 
 // le robe sulle componenti connesse sono prese da 12 grafi
 vector <int> componente;
-void assegnaComponente(int u, int id) {
-    componente[u] = id;
-    for (auto v : adj[u])
-        if (componente[v] == -1)
-            assegnaComponente(v, id);
+void assegnaComponente(int u, int idc) {
+    componente[u] = idc;
+    for (auto [v, peso] : G[u])
+        if (componente[v] == -1) // v non è ancora visitato 
+            assegnaComponente(v, idc);
 }
 
 int componentiConnesse() {
@@ -95,15 +96,15 @@ int componentiConnesse() {
 
 // MAIN 
 
-int main(int argc, char **argv) {
-    
-    if(argc != 2) exit(1);
+int main(int argc, char **argv){
+    if (argc != 2) {
+        cout << "uso: " << argv[0] << " <file_csv_nodo1_nodo2_pesofloat>"<< endl;
+        return 1;
+    }
 
-    leggiGrafoPesato("laboratorio_reti_studenti/dati/rurale_estratto.csv");
+    leggiGrafoPesato(argv[1]);
 
-        cout << "numero nodi : " << N << "numero archi : " << M << endl;
-    cout << "numero componenti connesse : " << componentiConnesse() << endl;
+    cout << "numero nodi : " << N << " numero archi : " << M << endl;
+    cout << "numero di componenti connesse : " << componentiConnesse() << endl;    
     return 0;
 }
-
-// HA FATTO DELLE COSE PER ULTIMO CHE NON HO COPIATO, TANTO LO METTE NEL GIT
